@@ -1,13 +1,15 @@
 <script>
 import Header from './components/Header.vue';
+import Tasks from './components/Tasks.vue';
 
 export default {
   components: {
     Header,
+    Tasks
   },
   data() {
     return {
-
+      tasks: []
     }
   },
   created() {
@@ -38,6 +40,7 @@ export default {
 
 <template>
   <Header title="Task Tracker" />
+  <Tasks :tasks="tasks" />
 </template>
 
 <style scoped>
