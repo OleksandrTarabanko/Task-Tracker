@@ -7,7 +7,7 @@ export default {
     },
     methods: {
         onClick() {
-            console.log("qweqweqwe")
+            this.$emit('btn-click')
         }
     }
 }
@@ -19,8 +19,7 @@ export default {
 
 <style scoped>
 button {
-    width: 200px;
-    height: 70px;
+    padding: 25px 50px;
     color: white;
     border: 2px black solid;
 }

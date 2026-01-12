@@ -3,6 +3,7 @@ import Task from './Task.vue';
 
 export default {
     name: "Tasks",
+    emits: ['delete-task', 'toggle-reminder'],
     components: {
         Task
     },
@@ -13,7 +14,8 @@ export default {
 </script>
 <template>
     <div v-for="task in tasks" :key="task.id">
-        <Task :task="task" />
+        <Task @toggle-reminder="$emit('toggle-reminder', task.id)" @delete-task="$emit('delete-task', task.id)"
+            :task="task" />
     </div>
 </template>
 <style scoped></style>

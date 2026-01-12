@@ -1,15 +1,34 @@
 <script>
+import AddTask from './components/AddTask.vue';
 import Header from './components/Header.vue';
 import Tasks from './components/Tasks.vue';
 
 export default {
   components: {
     Header,
-    Tasks
+    Tasks,
+    AddTask
   },
   data() {
     return {
-      tasks: []
+      tasks: [],
+      showAddTask: false,
+    }
+  },
+  methods: {
+    deleteTask(id) {
+      if (confirm('Are you sure?')) {
+        this.tasks = this.tasks.filter((task) => task.id !== id)
+      }
+    },
+    toggleReminder(id) {
+      this.tasks = this.tasks.map(task => task.id === id ? { ...task, reminder: !task.reminder } : task)
+    },
+    addTask(task) {
+      this.tasks = [...this.tasks, task]
+    },
+    toggleAddTask() {
+      this.showAddTask = !this.showAddTask
     }
   },
   created() {
@@ -35,12 +54,14 @@ export default {
     ]
   }
 }
-
 </script>
 
 <template>
-  <Header title="Task Tracker" />
-  <Tasks :tasks="tasks" />
+  <Header :showAddTask="showAddTask" @toggle-add-task="toggleAddTask" title="Task Tracker" />
+  <div v-if="showAddTask">
+    <AddTask @add-task="addTask" />
+  </div>
+  <Tasks @toggle-reminder="toggleReminder" @delete-task="deleteTask" :tasks="tasks" />
 </template>
 
 <style scoped>
